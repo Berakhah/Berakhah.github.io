@@ -45,7 +45,7 @@ def clean(s: str) -> str:
     s = re.sub(r"(?<!\\)%.*", "", s).replace("\x00", "%")
     s = s.replace("\\textbullet{}", "·").replace("\\textbullet", "·").replace("\\textbar{}", "|")
     s = s.replace("\\,", " ").replace("\\&", "&").replace("\\#", "#")
-    s = s.replace("---", "—").replace("--", "–")
+    s = s.replace(" --- ", ": ").replace("---", ": "); s = re.sub(r"\s*--\s*", " to ", s)
     for _ in range(3):
         s = re.sub(r"\\(?:textbf|textit|underline|small|normalfont)\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\(small|normalfont|vspace\{[^}]*\}|par)\b", "", s)
