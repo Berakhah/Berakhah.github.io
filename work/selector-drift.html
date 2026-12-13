@@ -4,26 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<title>Selector Drift — Case study — Bereket Tilahun</title>
-<meta name="description" content="Keeps data extraction from legacy business systems working when their screens change — and refuses to guess.">
+<title>Selector Drift, a case study by Bereket Tilahun</title>
+<meta name="description" content="Keeps data extraction from legacy business systems working when their screens change, and refuses to guess.">
 <meta name="author" content="Bereket Tilahun">
-<meta property="og:title" content="Selector Drift — Case study — Bereket Tilahun">
-<meta property="og:description" content="Keeps data extraction from legacy business systems working when their screens change — and refuses to guess.">
+<meta property="og:title" content="Selector Drift, a case study by Bereket Tilahun">
+<meta property="og:description" content="Keeps data extraction from legacy business systems working when their screens change, and refuses to guess.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Bereket Tilahun — Backend engineer for AI agents and LLM systems">
+<meta property="og:site_name" content="Bereket Tilahun, AI Engineer: LLM apps, AI agents and RAG">
 <meta property="og:url" content="https://berakhah.github.io/work/selector-drift.html">
 <meta property="og:image" content="https://berakhah.github.io/assets/img/og-card.png">
 <meta name="twitter:image" content="https://berakhah.github.io/assets/img/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Selector Drift — Case study — Bereket Tilahun">
-<meta name="twitter:description" content="Keeps data extraction from legacy business systems working when their screens change — and refuses to guess.">
+<meta name="twitter:title" content="Selector Drift, a case study by Bereket Tilahun">
+<meta name="twitter:description" content="Keeps data extraction from legacy business systems working when their screens change, and refuses to guess.">
 <meta name="theme-color" content="#f4f1ea">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/geist-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-normal-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-normal-500.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face {
+<style>/* Hallmark · checked: 2026-12-13 · genre: editorial (inferred) · tone: technical, austere
+ * floor: 0 FAIL · fixed: 7a, 6a, 10, 19, 26a, 26b, 34, 38i, 38iii, 40, 48, 49a, 50, 54, 56, 62, 63, 64, 67, F3, F6, F26 · structural: 5 printed (44c, 58, 59, 77, 78)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 39b · a.panel-cta and button.metric-value are inline text and figure triggers · the hero hiring link reads as a sentence under the résumé buttons */
+/* Hallmark · waive 49b · the wrapping links are h3.panel-name and in-prose links · a project name set at 2.6rem wraps like the heading it is on a 320px phone */
+/* Hallmark · dismissed 41 · panels and code blocks take paper and ink tokens that flip together in dark mode, so text colour follows */
+/* Hallmark · dismissed 76 · the photos load over http; file:// rendering cannot resolve the site's root-relative /assets paths */
+/* Hallmark · answered F7 · the diff, code, status and caveat boxes are one family on purpose: every box holds evidence */
+/* Hallmark · answered F15 · column gaps follow each composition (hero, panels, two paths); a polish keeps the layout */
+/* Hallmark · answered F20 · the hire block's actions are a button and two text links, and the wrap at 1440 is the links' second line */
+@font-face {
   font-family: 'Newsreader';
   font-style: italic;
   font-weight: 400;
@@ -78,6 +88,14 @@
   --signal-ink: #f4f1ea;      /* text on signal */
   --signal-text: #f2470f;     /* signal as large text on paper — WCAG AA large-text (3:1) */
   --signal-cta: #c2380f;      /* signal as small-text button fill — WCAG AA text (4.5:1) */
+  --focus: #b5340e;           /* focus ring, 3:1+ on paper and paper-2 */
+  --scrim: rgba(22, 19, 15, .35);
+  --del-bg: rgba(194, 56, 15, .1);
+  --del-line: rgba(194, 56, 15, .45);
+  --del-ink: #c2380f;
+  --add-bg: rgba(22, 19, 15, .07);
+  --print-paper: #fdfcf9;
+  --print-ink: #16130f;
 
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
   --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -116,6 +134,10 @@
     --signal-ink: #121110;
     --signal-text: #ff6a40;    /* already ≥3:1 on dark paper */
     --signal-cta: #ff6a40;     /* already ≥4.5:1 on dark paper */
+    --focus: #ff7a52;
+    --del-bg: rgba(255, 106, 64, .12);
+    --add-bg: rgba(239, 234, 224, .08);
+    --del-ink: #ff6a40;
   }
 }
 
@@ -132,6 +154,10 @@
   --signal-ink: #f4f1ea;
   --signal-text: #f2470f;
   --signal-cta: #c2380f;
+  --focus: #b5340e;
+  --del-bg: rgba(194, 56, 15, .1);
+  --add-bg: rgba(22, 19, 15, .07);
+  --del-ink: #c2380f;
 }
 :root[data-theme="dark"] {
   --paper: #121110;
@@ -144,11 +170,16 @@
   --signal-ink: #121110;
   --signal-text: #ff6a40;
   --signal-cta: #ff6a40;
+  --focus: #ff7a52;
+  --del-bg: rgba(255, 106, 64, .12);
+  --add-bg: rgba(239, 234, 224, .08);
+  --del-ink: #ff6a40;
 }
 
 /* ------------------------------------------------------------------ reset */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper); }
+html, body { overflow-x: clip; }
 
 /* Seamless theme switch: briefly enabled by main.js around a toggle click
    only (never on first paint, never under reduced-motion — see main.js). */
@@ -158,7 +189,7 @@ html.theme-transition, html.theme-transition * {
 }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-stopped { overflow-y: hidden; }
 body {
   margin: 0;
   background: var(--paper);
@@ -176,13 +207,13 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 code, pre { font-family: var(--mono); font-size: .92em; }
 ::selection { background: var(--ink); color: var(--paper); }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
 
 /* ------------------------------------------------------------- primitives */
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
 .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; font-optical-sizing: auto; }
 .mono { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
-.eyebrow { font-size: var(--fs--1); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font-size: var(--fs--1); font-weight: 500; color: var(--muted); }
 .section { padding-block: var(--sect); scroll-margin-top: var(--head-h); }
 .section + .section { border-top: 1px solid var(--hair); }
 .section-title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1; letter-spacing: -.02em; max-width: 18ch; }
@@ -209,7 +240,7 @@ strong { font-weight: 600; }
 .icon { width: 1.1em; height: 1.1em; }
 .icon-xs { width: .85em; height: .85em; }
 
-.chip { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--paper-2); font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(--ink); }
+.chip { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--paper-2); font-family: var(--sans); font-size: var(--fs--1); font-weight: 500; color: var(--ink); }
 .chip-link:hover { border-color: var(--ink); }
 .chip-muted { color: var(--muted); }
 
@@ -241,7 +272,7 @@ strong { font-weight: 600; }
 .site-head.scrolled { border-bottom-color: var(--hair); }
 .head-row { display: flex; align-items: center; gap: 2rem; height: var(--head-h); }
 .brand { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; letter-spacing: -.01em; margin-right: auto; }
-.site-nav { display: flex; gap: 1.75rem; font-size: var(--fs--1); font-weight: 500; letter-spacing: .02em; }
+.site-nav { display: flex; gap: 1.75rem; font-size: var(--fs--1); font-weight: 500; }
 .site-nav a { padding-block: .3rem; border-bottom: 1px solid transparent; transition: border-color var(--t-fast); }
 .site-nav a:hover, .site-nav a.current { border-bottom-color: var(--signal); }
 .head-cta { flex: none; }
@@ -284,12 +315,12 @@ strong { font-weight: 600; }
 /* --------------------------------------------------------- evidence sheet */
 .drawer-root { position: fixed; inset: 0; z-index: 60; visibility: hidden; }
 .drawer-root.open { visibility: visible; }
-.drawer-backdrop { position: absolute; inset: 0; background: rgba(22, 19, 15, .35); opacity: 0; transition: opacity var(--t-med); }
+.drawer-backdrop { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity var(--t-med); }
 .drawer-root.open .drawer-backdrop { opacity: 1; }
 .drawer { position: absolute; top: 0; right: 0; height: 100%; width: min(28rem, 100%); background: var(--paper); border-left: 1px solid var(--ink); display: flex; flex-direction: column; transform: translateX(100%); transition: transform var(--t-slow) var(--ease); }
 .drawer-root.open .drawer { transform: none; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--hair); }
-.drawer-eyebrow { font-size: var(--fs--1); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.drawer-eyebrow { font-size: var(--fs--1); font-weight: 500; color: var(--muted); }
 .drawer-close { width: 2.5rem; height: 2.5rem; border: 1px solid var(--hair); border-radius: 50%; display: grid; place-items: center; }
 .drawer-close:hover { border-color: var(--ink); }
 .drawer-body { padding: 1.5rem; overflow: auto; flex: 1; }
@@ -302,19 +333,18 @@ strong { font-weight: 600; }
 .ev-caveats-h { font-family: var(--mono); font-size: .75rem; color: var(--muted); margin-bottom: .5rem; }
 .ev-caveats ul { display: grid; gap: .4rem; padding-left: 1rem; list-style: disc; }
 .drawer-foot { padding: 1rem 1.5rem; border-top: 1px solid var(--hair); font-size: .75rem; color: var(--muted); }
-html.drawer-open { overflow: hidden; }
+html.drawer-open { overflow-y: hidden; }
 
 /* -------------------------------------------------------------------- hero */
-.hero { padding-block: clamp(2rem, 6vw, 5rem) var(--sect); }
-.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.hero { padding-block: clamp(1.5rem, 4vw, 3rem) var(--sect); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .hero-copy { display: grid; gap: 1.75rem; }
 .hero-h { font-family: var(--serif); font-weight: 500; font-size: var(--fs-hero); line-height: .95; letter-spacing: -.025em; text-wrap: balance; font-optical-sizing: auto; }
-.hero-em { font-style: italic; font-weight: 400; color: var(--signal-text); }
 .hero-lede { font-size: var(--fs-1); color: var(--muted); max-width: 44ch; }
 .hero-ctas { display: flex; gap: .75rem; flex-wrap: wrap; }
 .hero-portrait { width: 100%; max-width: 34rem; justify-self: end; aspect-ratio: 3 / 4; }
 @media (max-width: 56em) {
-  .hero-grid { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-portrait { order: 1; width: 40vw; max-width: 12rem; justify-self: start; }
 }
 
@@ -330,8 +360,8 @@ html.drawer-open { overflow: hidden; }
 .work-head { padding-bottom: clamp(2rem, 5vw, 4rem); }
 .panels { position: relative; }
 .panel {
-  position: sticky; top: 0;
-  min-height: 100vh; min-height: 100svh;
+  position: sticky; top: var(--head-h);
+  min-height: calc(100vh - var(--head-h)); min-height: calc(100svh - var(--head-h));
   display: grid; align-content: center;
   background: var(--paper);
   border-top: 1px solid var(--ink);
@@ -339,9 +369,9 @@ html.drawer-open { overflow: hidden; }
   transform-origin: 50% 0;
   will-change: transform, opacity;
 }
-.panel-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.panel-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .panel-copy { display: grid; gap: 1.5rem; }
-.panel-num { font-size: var(--fs--1); color: var(--muted); letter-spacing: .12em; }
+.panel-num { font-size: var(--fs--1); color: var(--muted); font-variant-numeric: tabular-nums; }
 .panel-name { font-family: var(--serif); font-weight: 500; font-size: var(--fs-panel); line-height: .98; letter-spacing: -.025em; }
 .panel-name a { transition: color var(--t-fast); }
 .panel-name a:hover { color: var(--signal); }
@@ -356,7 +386,7 @@ html.drawer-open { overflow: hidden; }
 .panel-cta:hover { border-bottom-color: var(--signal); color: var(--signal); }
 .panel-flow { justify-self: end; width: 100%; max-width: 26rem; }
 @media (max-width: 56em) {
-  .panel-grid { grid-template-columns: 1fr; }
+  .panel-grid { grid-template-columns: minmax(0, 1fr); }
   .panel-flow { max-width: none; justify-self: stretch; }
   .panel-metrics { gap: 1.5rem; }
 }
@@ -389,10 +419,10 @@ html.drawer-open { overflow: hidden; }
 .principles { display: grid; }
 .principle { display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem; padding-block: 2rem; border-top: 1px solid var(--hair); }
 .principle:last-child { border-bottom: 1px solid var(--hair); }
-.principle-num { font-size: var(--fs--1); color: var(--muted); padding-top: .6rem; }
+.principle-num { font-size: var(--fs--1); color: var(--muted); padding-top: .6rem; font-variant-numeric: tabular-nums; }
 .principle-title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-3); line-height: 1.1; letter-spacing: -.02em; margin-bottom: .75rem; }
 .principle-body { max-width: 62ch; }
-.principle-src { margin-top: .75rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.principle-src { margin-top: .75rem; font-size: var(--fs--1); color: var(--muted); }
 @media (max-width: 40em) { .principle { grid-template-columns: 1fr; gap: .5rem; } }
 
 /* ------------------------------------------------------------- path + stack */
@@ -406,17 +436,17 @@ html.drawer-open { overflow: hidden; }
 .mode-text { font-size: var(--fs--1); }
 .stack-runs { display: grid; gap: 1.25rem; }
 .stack-run { padding-top: 1rem; border-top: 1px solid var(--hair); }
-.stack-h { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+.stack-h { font-size: var(--fs--1); font-weight: 500; color: var(--muted); margin-bottom: .4rem; }
 .stack-items { font-size: var(--fs--1); line-height: 1.7; }
 @media (max-width: 56em) { .path-grid { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------- about */
-.about-grid { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.5rem; align-items: start; }
+.about-grid { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .about-portrait { width: 4.5rem; aspect-ratio: 1; }
-.about-lede { font-family: var(--serif); font-weight: 500; font-size: var(--fs-3); line-height: 1.15; letter-spacing: -.02em; max-width: 26ch; margin-bottom: 1.5rem; }
+.about-lede { font-family: var(--serif); font-weight: 500; font-size: var(--fs-3); line-height: 1.15; letter-spacing: -.02em; max-width: 30ch; margin-bottom: 1.5rem; }
 .about-p { max-width: 62ch; margin-bottom: 1rem; }
 .about-edu { font-size: var(--fs--1); color: var(--muted); margin-top: 1.5rem; }
-@media (max-width: 40em) { .about-grid { grid-template-columns: 1fr; } }
+@media (max-width: 40em) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ----------------------------------------------------------------- contact */
 .contact { scroll-margin-top: var(--head-h); }
@@ -429,11 +459,11 @@ html.drawer-open { overflow: hidden; }
 
 /* -------------------------------------------------------- hiring link */
 .hero-hiring { margin-top: -.5rem; }
-.hero-hiring .panel-cta { font-size: var(--fs--1); }
+.hero-hiring .panel-cta { font-size: var(--fs--1); white-space: nowrap; }
 
 /* -------------------------------------------- example finding (SF-10) */
 .finding-band { margin-top: var(--sect); }
-.finding { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-top: 2.5rem; border-top: 1px solid var(--ink); }
+.finding { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-top: 2.5rem; border-top: 1px solid var(--ink); }
 .finding-copy { display: grid; gap: 1rem; }
 .finding-title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-3); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .finding-body { color: var(--muted); max-width: 46ch; }
@@ -443,9 +473,9 @@ html.drawer-open { overflow: hidden; }
 .diff pre { padding: .8rem 0; overflow-x: auto; font-size: .8rem; line-height: 1.8; }
 .dl { display: block; padding-inline: 1.25rem; white-space: pre; }
 .dl-sign { display: inline-block; width: 1.25rem; color: var(--muted); user-select: none; }
-.dl-del { background: rgba(194, 56, 15, .1); color: var(--signal-cta); text-decoration: line-through; text-decoration-color: rgba(194, 56, 15, .45); }
-.dl-del .dl-sign { color: var(--signal-cta); }
-.dl-add { background: rgba(22, 19, 15, .07); color: var(--ink); font-weight: 600; }
+.dl-del { background: var(--del-bg); color: var(--del-ink); text-decoration: line-through; text-decoration-color: var(--del-line); }
+.dl-del .dl-sign { color: var(--del-ink); }
+.dl-add { background: var(--add-bg); color: var(--ink); font-weight: 600; }
 .dl-add .dl-sign { color: var(--ink); }
 .finding-proof { padding: .9rem 1.25rem 1.1rem; border-top: 1px solid var(--hair); font-size: var(--fs--1); color: var(--muted); }
 .finding-proof a { color: var(--ink); white-space: nowrap; }
@@ -453,7 +483,7 @@ html.drawer-open { overflow: hidden; }
 .finding-band .proof { grid-template-columns: repeat(3, 1fr); margin-top: clamp(3rem, 6vw, 4.5rem); }
 .finding-band .big-plain { max-width: 34ch; }
 @media (max-width: 56em) {
-  .finding { grid-template-columns: 1fr; }
+  .finding { grid-template-columns: minmax(0, 1fr); }
   .finding-band .proof { grid-template-columns: 1fr; }
 }
 
@@ -477,9 +507,6 @@ html.drawer-open { overflow: hidden; }
   .path + .path { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); margin-top: 2.5rem; }
 }
 
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dl-add { background: rgba(239, 234, 224, .08); } :root:not([data-theme="light"]) .dl-del { background: rgba(255, 106, 64, .12); color: var(--signal); } }
-:root[data-theme="dark"] .dl-add { background: rgba(239, 234, 224, .08); }
-:root[data-theme="dark"] .dl-del { background: rgba(255, 106, 64, .12); color: var(--signal); }
 /* The headline is a sentence, not four words: a step smaller than --fs-hero. */
 .hero-h { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.6rem); max-width: 15ch; }
 @media (max-width: 36em) { .dl { white-space: pre-wrap; padding-left: 2.5rem; text-indent: -1.25rem; } }
@@ -487,11 +514,11 @@ html.drawer-open { overflow: hidden; }
 /* -------------------------------------------------------------- case study */
 .cs-hero { padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--ink); }
 .cs-hero .wrap { display: grid; gap: 1.5rem; }
-.cs-num { font-size: var(--fs--1); color: var(--muted); letter-spacing: .12em; }
+.cs-num { font-size: var(--fs--1); color: var(--muted); font-variant-numeric: tabular-nums; }
 .cs-title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-hero); line-height: .95; letter-spacing: -.03em; max-width: 14ch; }
 .cs-tagline { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: var(--fs-3); line-height: 1.15; color: var(--muted); max-width: 30ch; }
 .cs-plain { font-size: var(--fs-2); line-height: 1.3; max-width: 34ch; }
-.cs-status { display: flex; gap: .6rem; align-items: baseline; font-size: var(--fs--1); max-width: 62ch; }
+.cs-status { font-variant-numeric: tabular-nums; display: flex; gap: .6rem; align-items: baseline; font-size: var(--fs--1); max-width: 62ch; }
 .cs-status .dot { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--signal); transform: translateY(-.05rem); }
 .cs-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: var(--fs--1); color: var(--muted); padding-top: 1.25rem; border-top: 1px solid var(--hair); }
 .cs-meta strong { color: var(--ink); font-weight: 500; }
@@ -499,7 +526,7 @@ html.drawer-open { overflow: hidden; }
 
 .cs-layout { display: grid; grid-template-columns: 14rem 1fr; gap: clamp(2rem, 6vw, 6rem); padding-block: var(--sect); }
 .cs-toc { position: sticky; top: calc(var(--head-h) + 1rem); align-self: start; display: grid; gap: .3rem; font-family: var(--mono); font-size: .75rem; }
-.toc-h { color: var(--muted); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .75rem; }
+.toc-h { font-family: var(--sans); font-size: var(--fs--1); font-weight: 500; color: var(--muted); margin-bottom: .75rem; }
 .cs-toc a { display: block; padding: .3rem 0 .3rem .75rem; color: var(--muted); border-left: 1px solid var(--hair); transition: color var(--t-fast), border-color var(--t-fast); }
 .cs-toc a:hover { color: var(--ink); }
 .cs-toc a.current { color: var(--signal); border-left-color: var(--signal); }
@@ -510,7 +537,7 @@ html.drawer-open { overflow: hidden; }
 .cs-sec p { max-width: 62ch; }
 .cs-caveat { font-size: var(--fs-1); }
 .code-block { background: var(--paper-2); border-radius: 12px; padding: 1.25rem 1.5rem; overflow: auto; }
-.code-label { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; }
+.code-label { display: block; font-family: var(--sans); font-size: var(--fs--1); color: var(--muted); margin-bottom: .75rem; }
 .code-block pre { font-size: .8rem; line-height: 1.55; }
 .decisions { display: grid; gap: 1.5rem; }
 .decision { padding-top: 1.25rem; border-top: 1px solid var(--hair); }
@@ -529,7 +556,7 @@ html.drawer-open { overflow: hidden; }
 .pager-link { display: grid; gap: .5rem; padding: 2.5rem 0; }
 .pager-prev { text-align: left; padding-right: 2rem; }
 .pager-next { text-align: right; border-left: 1px solid var(--hair); padding-left: 2rem; }
-.pager-dir { font-size: .75rem; color: var(--muted); letter-spacing: .12em; }
+.pager-dir { font-size: var(--fs--1); color: var(--muted); }
 .pager-name { font-family: var(--serif); font-weight: 500; font-size: var(--fs-3); letter-spacing: -.02em; }
 .pager-link:hover .pager-name { color: var(--signal); }
 @media (max-width: 56em) {
@@ -550,14 +577,14 @@ html.drawer-open { overflow: hidden; }
 .resume-points { font-size: var(--fs--1); }
 @media print {
   .site-head, .site-foot, .curtain, .drawer-root, .resume-ctas, .menu-btn { display: none !important; }
-  html, body { background: #fff; color: #000; }
+  html, body { background: var(--print-paper); color: var(--print-ink); }
   .resume-body { max-width: none; gap: 1.5rem; }
   .resume-role { break-inside: avoid; }
   a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------- 404 */
-.nf { min-height: 60vh; display: grid; align-content: center; gap: 1rem; }
+.nf { min-height: 60svh; display: grid; align-content: center; gap: 1rem; }
 .nf-h { font-family: var(--serif); font-weight: 500; font-size: var(--fs-hero); letter-spacing: -.03em; line-height: .95; }
 
 /* ---------------------------------------------------------------- writing */
@@ -605,11 +632,29 @@ html.drawer-open { overflow: hidden; }
 .motion .curtain.in { transform: scaleY(1); transform-origin: 50% 100%; transition: transform 420ms var(--ease); }
 .motion .curtain.out { transform: scaleY(0); transform-origin: 50% 0; transition: transform 420ms var(--ease); }
 
-.motion .rv { opacity: 0; transform: translateY(24px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); transition-delay: var(--d, 0ms); }
-.motion .rv.in-view { opacity: 1; transform: none; }
+.js.motion .rv { opacity: 0; transform: translateY(24px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); transition-delay: var(--d, 0ms); }
+.js.motion .rv.in-view { opacity: 1; transform: none; }
 
 .motion .flow-line line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease); }
 .motion .in-view .flow-line line, .motion .flow.drawn .flow-line line { stroke-dashoffset: 0; }
+
+
+/* Hallmark polish: display heads balance and never overflow; the missing control states. */
+.hero-h, .section-title, .panel-name, .cs-title, .contact-h, .nf-h, .post-title, .cs-h, .principle-title, .path-h { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.big-value, .metric-value { font-variant-numeric: tabular-nums; }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-signal:active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.theme-btn:active, .menu-btn:active, .drawer-close:active { border-color: var(--ink); }
+.panel-cta:active, .site-nav a:active, .foot-links a:active, .contact-links a:active { color: var(--signal-text); }
+.prov-trigger:active { text-decoration-color: var(--ink); }
+.cs-toc a.current { color: var(--signal-cta); }
+.panel-cta:hover, .contact-links a:hover, .panel-name a:hover, .pager-link:hover .pager-name, .post-item h2 a:hover { color: var(--signal-cta); }
+.metric-value, .big-value, .brand { white-space: nowrap; }
+.btn-sm { height: 2.75rem; }
+.about-lede { text-wrap: balance; }
+.cs-meta a { white-space: nowrap; }
+button:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
+.panel-tech, .panel-plain, .finding-body { overflow-wrap: break-word; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -618,7 +663,7 @@ html.drawer-open { overflow: hidden; }
 }
 </style>
 <link rel="canonical" href="https://berakhah.github.io/work/selector-drift.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Selector Drift — Self-healing extraction for business systems with no API","author":{"@type":"Person","name":"Bereket Tilahun"},"about":"Systems Design, Trustworthy Automation"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Selector Drift: Self-healing extraction for business systems with no API","author":{"@type":"Person","name":"Bereket Tilahun"},"about":"Systems Design, Trustworthy Automation"}</script>
 </head>
 <body class="page-case">
 <div class="curtain" aria-hidden="true"></div>
@@ -626,7 +671,7 @@ html.drawer-open { overflow: hidden; }
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="/" aria-label="Bereket Tilahun — home">Bereket Tilahun</a>
+    <a class="brand" href="/" aria-label="Bereket Tilahun: home">Bereket Tilahun</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="/#work">Work</a>
       <a href="/#experience">Experience</a>
@@ -653,11 +698,10 @@ html.drawer-open { overflow: hidden; }
 
 <section class="cs-hero">
   <div class="wrap">
-    <span class="cs-num mono rv">04</span>
     <h1 class="cs-title rv" style="--d:60ms">Selector Drift</h1>
     <p class="cs-tagline rv" style="--d:120ms">Self-healing extraction for business systems with no API</p>
-    <p class="cs-plain rv" style="--d:180ms">Keeps data extraction from legacy business systems working when their screens change — and refuses to guess.</p>
-    <p class="cs-status rv" style="--d:240ms"><span class="dot" aria-hidden="true"></span><span><strong>In development</strong> — Five-rung resolution cascade, seven-check validation gate, assembled pipeline, heal-log evidence store and mutation test bench with a hardened scorer — 174 commits, 29 Aug → 9 Nov 2026. (The first commit’s date was corrected on 4 Nov 2026; the README explains why.) The web UI and HTTP API are not built yet. A fresh clone installs with uv sync, and CI runs the unit and integration suites on every push; the 63 end-to-end tests don’t run in CI yet.</span></p>
+    <p class="cs-plain rv" style="--d:180ms">Keeps data extraction from legacy business systems working when their screens change, and refuses to guess.</p>
+    <p class="cs-status rv" style="--d:240ms"><span><strong>In development:</strong> Five-rung resolution cascade, seven-check validation gate, assembled pipeline, heal-log evidence store and mutation test bench with a hardened scorer: 174 commits, 29 Aug → 9 Nov 2026. (The first commit’s date was corrected on 4 Nov 2026; the README explains why.) The web UI and HTTP API are not built yet. A fresh clone installs with uv sync, and CI runs the unit and integration suites on every push; the 63 end-to-end tests don’t run in CI yet.</span></p>
     <div class="cs-meta rv" style="--d:300ms">
       <span><strong>Role</strong> Designed, specified and reviewed by me; much of the code generated with Claude Code under my direction (commits under <a class="text-link" href="https://github.com/Berakhah-sys">@Berakhah-sys</a>, my second account)</span>
       <span><strong>Licence</strong> Apache-2.0</span>
@@ -693,15 +737,15 @@ html.drawer-open { overflow: hidden; }
     
     <section class="cs-sec rv" id="why" aria-labelledby="why-h">
       <h2 class="cs-h" id="why-h">Why the obvious approach fails</h2>
-      <ul class="bullets"><li>Naïve ‘self-healing selectors’ have a failure mode worse than breaking: a broken selector throws and someone fixes it, but a selector healed to the wrong element silently returns plausible, incorrect numbers into a client’s accounting system for weeks.</li><li>The adjacent-column lock-on is the most common and most dangerous case: every individual value looks valid, and nothing downstream ever notices.</li><li>Scraping framed as scraping invites evasion economics — the moment you compete with anti-bot measures, you have left clean engineering behind.</li></ul>
+      <ul class="bullets"><li>Naïve ‘self-healing selectors’ have a failure mode worse than breaking: a broken selector throws and someone fixes it, but a selector healed to the wrong element silently returns plausible, incorrect numbers into a client’s accounting system for weeks.</li><li>The adjacent-column lock-on is the most common and most dangerous case: every individual value looks valid, and nothing downstream ever notices.</li><li>Scraping framed as scraping invites evasion economics: the moment you compete with anti-bot measures, you have left clean engineering behind.</li></ul>
     </section>
     
     <section class="cs-sec rv" id="architecture" aria-labelledby="architecture-h">
       <h2 class="cs-h" id="architecture-h">Architecture</h2>
       
-      <p class="">Targets are described in language instead of DOM paths — “the claim number cell in the results table”. When the UI changes, the resolver re-resolves through a five-rung cascade (cheapest and most reliable first), and every heal must pass a mandatory validation gate before any write. The heal log — selector X broke at 04:12, healed to Y, confidence 0.94, validated by assertions A/B/C, with redacted before/after screenshots and a word-level DOM diff — is the product.</p>
+      <p class="">Targets are described in language instead of DOM paths: “the claim number cell in the results table”. When the UI changes, the resolver re-resolves through a five-rung cascade (cheapest and most reliable first), and every heal must pass a mandatory validation gate before any write. The heal log: selector X broke at 04:12, healed to Y, confidence 0.94, validated by assertions A/B/C, with redacted before/after screenshots and a word-level DOM diff: is the product.</p>
       
-<ol class="flow" role="list" aria-label="Selector Drift — how it works">
+<ol class="flow" role="list" aria-label="Selector Drift: how it works">
   <svg class="flow-line" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line class="fl-h" x1="0" y1="50" x2="100" y2="50" pathLength="1"/><line class="fl-v" x1="50" y1="0" x2="50" y2="100" pathLength="1"/></svg>
   <li class="flow-node" style="--i:0">
       <span class="flow-dot" aria-hidden="true"></span>
@@ -726,8 +770,8 @@ html.drawer-open { overflow: hidden; }
   spec/          semantic task spec: navigation, targets,
                  schema, assertions, schedule
   browser/       Playwright driver, containerised, session + MFA handling
-  resolve/       cascade (five rungs) · selector cache with provenance
-  validate/      post-heal gate · quarantine, promote / discard
+  resolve/       cascade (five rungs), selector cache with provenance
+  validate/      post-heal gate, quarantine, promote / discard
   credentials/   envelope-encrypted credential ladder
   extract/       typed extraction into Pydantic schemas
   quality/       schema drift, null rates, row counts, distribution shift
@@ -740,18 +784,18 @@ html.drawer-open { overflow: hidden; }
 testbench/       deliberately mutating portal + mutation engine
                  + bench scorer with an answer key
                  ← shipped open-source artifact
-web/             (planned) Targets · Task spec editor · Run timeline
-                 · Heal log · Data quality · Quarantine</code></pre></div>
+web/             (planned) Targets, Task spec editor, Run timeline
+                , Heal log, Data quality, Quarantine</code></pre></div>
     </section>
     
     <section class="cs-sec rv" id="threat" aria-labelledby="threat-h">
       <h2 class="cs-h" id="threat-h">Threat model</h2>
-      <ul class="bullets"><li><strong>The headline feature is the worst failure mode.</strong> Self-healing can heal wrongly; the design identifies this first and builds the product around the validation gate rather than the heal.</li><li><strong>Unauthorised targeting.</strong> No target runs without a scope record (scope.yaml: identity, authorisation basis, authorising party, date, rate limit); unknown or expired → refuse. The scope gate is built before the crawler.</li><li><strong>Anti-bot circumvention temptation.</strong> Never circumvent authentication or defeat anti-bot measures — a target that requires evasion is out of scope, stated in the proposal. Default posture is the client’s own authenticated access to a portal they already pay for.</li><li><strong>Credential compromise.</strong> No credential in plaintext, ever: envelope encryption with per-client keys; preference order client-supplied session injection → client-controlled credential broker → delegated access → stored credentials as last resort with written acknowledgement. Storing a TOTP seed defeats the second factor and is raised in the first call.</li><li><strong>Surveillance by-product.</strong> Every screenshot and DOM snapshot is redacted before storage and never leaves the client’s boundary — a portal screenshot is CLIENT_CONFIDENTIAL.</li><li><strong>Unrecoverable writes.</strong> No write-back into a client portal in v1 — a wrong write into a system of record is unrecoverable in a way a wrong read is not.</li></ul>
+      <ul class="bullets"><li><strong>The headline feature is the worst failure mode.</strong> Self-healing can heal wrongly; the design identifies this first and builds the product around the validation gate rather than the heal.</li><li><strong>Unauthorised targeting.</strong> No target runs without a scope record (scope.yaml: identity, authorisation basis, authorising party, date, rate limit); unknown or expired → refuse. The scope gate is built before the crawler.</li><li><strong>Anti-bot circumvention temptation.</strong> Never circumvent authentication or defeat anti-bot measures: a target that requires evasion is out of scope, stated in the proposal. Default posture is the client’s own authenticated access to a portal they already pay for.</li><li><strong>Credential compromise.</strong> No credential in plaintext, ever: envelope encryption with per-client keys; preference order client-supplied session injection → client-controlled credential broker → delegated access → stored credentials as last resort with written acknowledgement. Storing a TOTP seed defeats the second factor and is raised in the first call.</li><li><strong>Surveillance by-product.</strong> Every screenshot and DOM snapshot is redacted before storage and never leaves the client’s boundary: a portal screenshot is CLIENT_CONFIDENTIAL.</li><li><strong>Unrecoverable writes.</strong> No write-back into a client portal in v1: a wrong write into a system of record is unrecoverable in a way a wrong read is not.</li></ul>
     </section>
     
     <section class="cs-sec rv" id="decisions" aria-labelledby="decisions-h">
       <h2 class="cs-h" id="decisions-h">Decisions</h2>
-      <dl class="decisions"><div class="decision"><dt>A wrong heal is worse than a broken selector</dt><dd>The resolution cascade exists to heal; the validation gate exists to stop bad heals. Type assertions (a claim number matching ^[A-Z]{2}\d{8}$ is a stronger signal than any model confidence) outrank model confidence; distributional checks (PSI/KS with warm-up and persistence) catch the adjacent-column lock-on that per-value checks cannot.</dd></div><div class="decision"><dt>First-heal human confirmation</dt><dd>The first heal to a new selector completes into quarantine; a human promotes it; subsequent heals to the same selector run automatically. Quarantine, not failure: held runs keep their data, evidence and diff, with one-click promote or discard.</dd></div><div class="decision"><dt>Accessibility tree as rung 2</dt><dd>Role + accessible name + relationship — the most semantically stable layer of a page, and the one most automation ignores.</dd></div><div class="decision"><dt>Visual grounding is opt-in and last resort</dt><dd>Rung 5 uses a redacted screenshot, client opt-in only; otherwise it is disabled and escalated to a human. The proportion of resolutions reaching rung 5 is instrumented and published.</dd></div><div class="decision"><dt>The test bench is the piece nobody else builds</dt><dd>You cannot demonstrate self-healing without pages that change, and you cannot ethically hammer third-party sites for ninety days to get them. The bench ships a realistic portal with a mutation engine, plus adversarial mutations designed to induce wrong heals — a decoy adjacent column with plausible values. On the fixed bench the gate rejected 3 of 7 adversarial classes; the other 4 wrote only from the correct nodes, so wrong-node writes were 0 of 7 against the answer key. That second number matters more.</dd></div><div class="decision"><dt>A twelve-entry blindspot register, written in advance</dt><dd>Idempotency, late data, DuckDB concurrency with parallel writers (per-run Parquet partitions; never a shared DuckDB file), Playwright-in-container memory limits, distribution-shift false alarms — the register reads like a post-mortem written before the code.</dd></div></dl>
+      <dl class="decisions"><div class="decision"><dt>A wrong heal is worse than a broken selector</dt><dd>The resolution cascade exists to heal; the validation gate exists to stop bad heals. Type assertions (a claim number matching ^[A-Z]{2}\d{8}$ is a stronger signal than any model confidence) outrank model confidence; distributional checks (PSI/KS with warm-up and persistence) catch the adjacent-column lock-on that per-value checks cannot.</dd></div><div class="decision"><dt>First-heal human confirmation</dt><dd>The first heal to a new selector completes into quarantine; a human promotes it; subsequent heals to the same selector run automatically. Quarantine, not failure: held runs keep their data, evidence and diff, with one-click promote or discard.</dd></div><div class="decision"><dt>Accessibility tree as rung 2</dt><dd>Role + accessible name + relationship: the most semantically stable layer of a page, and the one most automation ignores.</dd></div><div class="decision"><dt>Visual grounding is opt-in and last resort</dt><dd>Rung 5 uses a redacted screenshot, client opt-in only; otherwise it is disabled and escalated to a human. The proportion of resolutions reaching rung 5 is instrumented and published.</dd></div><div class="decision"><dt>The test bench is the piece nobody else builds</dt><dd>You cannot demonstrate self-healing without pages that change, and you cannot ethically hammer third-party sites for ninety days to get them. The bench ships a realistic portal with a mutation engine, plus adversarial mutations designed to induce wrong heals: a decoy adjacent column with plausible values. On the fixed bench the gate rejected 3 of 7 adversarial classes; the other 4 wrote only from the correct nodes, so wrong-node writes were 0 of 7 against the answer key. That second number matters more.</dd></div><div class="decision"><dt>A twelve-entry blindspot register, written in advance</dt><dd>Idempotency, late data, DuckDB concurrency with parallel writers (per-run Parquet partitions; never a shared DuckDB file), Playwright-in-container memory limits, distribution-shift false alarms: the register reads like a post-mortem written before the code.</dd></div></dl>
     </section>
     
     <section class="cs-sec rv" id="implementation" aria-labelledby="implementation-h">
@@ -766,7 +810,7 @@ web/             (planned) Targets · Task spec editor · Run timeline
   <button class="metric-value prov-trigger" type="button"
     data-evidence="sd-cascade"
     aria-haspopup="dialog"
-    aria-label="5 resolution rungs, cheapest &amp; most reliable first — show evidence">
+    aria-label="5 resolution rungs, cheapest &amp; most reliable first: show evidence">
     <span class="tnum">5</span>
   </button>
   <span class="metric-label">resolution rungs, cheapest &amp; most reliable first</span>
@@ -776,7 +820,7 @@ web/             (planned) Targets · Task spec editor · Run timeline
   <button class="metric-value prov-trigger" type="button"
     data-evidence="sd-gate"
     aria-haspopup="dialog"
-    aria-label="7 validation gate checks before any write — show evidence">
+    aria-label="7 validation gate checks before any write: show evidence">
     <span class="tnum">7</span>
   </button>
   <span class="metric-label">validation gate checks before any write</span>
@@ -786,7 +830,7 @@ web/             (planned) Targets · Task spec editor · Run timeline
   <button class="metric-value prov-trigger" type="button"
     data-evidence="sd-bench"
     aria-haspopup="dialog"
-    aria-label="1 mutation test bench, open source — show evidence">
+    aria-label="1 mutation test bench, open source: show evidence">
     <span class="tnum">1</span>
   </button>
   <span class="metric-label">mutation test bench, open source</span>
@@ -796,22 +840,22 @@ web/             (planned) Targets · Task spec editor · Run timeline
   <button class="metric-value prov-trigger" type="button"
     data-evidence="sd-rungs"
     aria-haspopup="dialog"
-    aria-label="60 runs bench campaign, rung shares published — show evidence">
+    aria-label="60 runs bench campaign, rung shares published: show evidence">
     <span class="tnum">60 runs</span>
   </button>
   <span class="metric-label">bench campaign, rung shares published</span>
-  <span class="metric-context">rung1 16.9% · rung2 69.7% · rung3 0% · rung4 13.1% · rung5 0% of 360 field resolutions; the other 0.3% is one field no rung won, escalated to a human. Measured on a bench later found defective; not yet re-run.</span>
-</div></div><ul class="bullets"><li><strong>A published correction to its own benchmark:</strong> a 60-run bench campaign reported 9 benign-day rejections as false rejections. A follow-up traced them to a bench defect, fixed the bench, added a page-level guard and published an erratum beside the original text. The campaign has not been re-run on the fixed bench (docs/methodology.md, B11).</li><li><strong>Threat modelling before code:</strong> the design identifies that the headline feature is also the worst failure mode and builds the product around the validation gate rather than the heal.</li><li><strong>Legal and credential posture designed in, not bolted on:</strong> scope records, no evasion, session injection over stored credentials, the TOTP-seed problem named explicitly.</li><li><strong>The sales artifact is a ninety-day live heal log</strong> against ethically clean targets, started on day one of the build because calendar time cannot be compressed — with the quarantine count in the headline, because it is proof the safety mechanism works, not an admission.</li></ul>
+  <span class="metric-context">rung1 16.9%, rung2 69.7%, rung3 0%, rung4 13.1% and rung5 0% of 360 field resolutions; the other 0.3% is one field no rung won, escalated to a human. Measured on a bench later found defective; not yet re-run.</span>
+</div></div><ul class="bullets"><li><strong>A published correction to its own benchmark:</strong> a 60-run bench campaign reported 9 benign-day rejections as false rejections. A follow-up traced them to a bench defect, fixed the bench, added a page-level guard and published an erratum beside the original text. The campaign has not been re-run on the fixed bench (docs/methodology.md, B11).</li><li><strong>Threat modelling before code:</strong> the design identifies that the headline feature is also the worst failure mode and builds the product around the validation gate rather than the heal.</li><li><strong>Legal and credential posture designed in, not bolted on:</strong> scope records, no evasion, session injection over stored credentials, the TOTP-seed problem named explicitly.</li><li><strong>The sales artifact is a ninety-day live heal log</strong> against ethically clean targets, started on day one of the build because calendar time cannot be compressed, with the quarantine count in the headline, because it is proof the safety mechanism works, not an admission.</li></ul>
     </section>
     
     <section class="cs-sec rv" id="controls" aria-labelledby="controls-h">
       <h2 class="cs-h" id="controls-h">Security controls</h2>
-      <ul class="bullets"><li><strong>Scope gate before the crawler exists:</strong> no target runs without a scope record; unknown or expired scope → refuse.</li><li><strong>Never circumvent authentication or anti-bot measures</strong> — out of scope by proposal.</li><li><strong>Credential ladder:</strong> client-supplied session injection preferred; stored credentials last resort with written acknowledgement; TOTP-seed storage raised as a second-factor defeat in the first call.</li><li><strong>Redaction before storage:</strong> every screenshot and DOM snapshot redacted, never leaving the client boundary.</li><li><strong>No write-back in v1.</strong></li></ul>
+      <ul class="bullets"><li><strong>Scope gate before the crawler exists:</strong> no target runs without a scope record; unknown or expired scope → refuse.</li><li><strong>Never circumvent authentication or anti-bot measures:</strong> out of scope by proposal.</li><li><strong>Credential ladder:</strong> client-supplied session injection preferred; stored credentials last resort with written acknowledgement; TOTP-seed storage raised as a second-factor defeat in the first call.</li><li><strong>Redaction before storage:</strong> every screenshot and DOM snapshot redacted, never leaving the client boundary.</li><li><strong>No write-back in v1.</strong></li></ul>
     </section>
     
     <section class="cs-sec rv" id="tradeoffs" aria-labelledby="tradeoffs-h">
       <h2 class="cs-h" id="tradeoffs-h">Trade-offs</h2>
-      <ul class="bullets"><li><strong>No write-back in v1</strong> halves the product surface and eliminates the unrecoverable-failure class entirely.</li><li><strong>Quarantine-first healing</strong> adds a human step to every new selector — deliberately — because the trust earned by refusing outweighs the friction.</li><li><strong>Self-hosted test bench instead of live-site testing</strong> costs build time and buys ethical cleanliness plus reproducible adversarial cases.</li></ul>
+      <ul class="bullets"><li><strong>No write-back in v1</strong> halves the product surface and eliminates the unrecoverable-failure class entirely.</li><li><strong>Quarantine-first healing</strong> adds a human step to every new selector, deliberately, because the trust earned by refusing outweighs the friction.</li><li><strong>Self-hosted test bench instead of live-site testing</strong> costs build time and buys ethical cleanliness plus reproducible adversarial cases.</li></ul>
     </section>
     
     <section class="cs-sec rv" id="caveats" aria-labelledby="caveats-h">
@@ -819,7 +863,7 @@ web/             (planned) Targets · Task spec editor · Run timeline
       
       <p class="cs-caveat">The design’s main proof point would be a ninety-day live heal log. It hasn’t been run, so there are no results to report yet.</p>
       <ul class="bullets"><li>No web UI or HTTP API yet; the product runs as a pipeline and CLI.</li><li>No multi-day measure of how often the gate rejects benign heals: the 60-run campaign predates a bench fix and has not been re-run. The 9 benign-day rejections it recorded were traced to the bench defect, not the gate. On the fixed bench, one pinned day accepted 8 of 8 benign classes.</li><li>With no history, on run one, a value swap on the correct nodes can only be caught by the person confirming the run.</li><li>Rung 3 resolved nothing on the bench, because rung 2 looks for the same label text and runs first.</li><li>The ninety-day heal log and its proof-point figures are commitments, not published results.</li><li>Visual grounding depends on client opt-in; without it, rung 5 escalates to humans.</li></ul>
-      <div class="status-block"><p><strong>In development</strong> — Five-rung resolution cascade, seven-check validation gate, assembled pipeline, heal-log evidence store and mutation test bench with a hardened scorer — 174 commits, 29 Aug → 9 Nov 2026. (The first commit’s date was corrected on 4 Nov 2026; the README explains why.) The web UI and HTTP API are not built yet. A fresh clone installs with uv sync, and CI runs the unit and integration suites on every push; the 63 end-to-end tests don’t run in CI yet.</p><p class="">In development — resolution cascade, validation gate, assembled pipeline, heal-log evidence store and mutation test bench with scorer; 174 commits between 29 Aug and 9 Nov 2026. Web UI and API not built yet. Licence: Apache-2.0.</p></div>
+      <div class="status-block"><p><strong>In development:</strong> Five-rung resolution cascade, seven-check validation gate, assembled pipeline, heal-log evidence store and mutation test bench with a hardened scorer: 174 commits, 29 Aug → 9 Nov 2026. (The first commit’s date was corrected on 4 Nov 2026; the README explains why.) The web UI and HTTP API are not built yet. A fresh clone installs with uv sync, and CI runs the unit and integration suites on every push; the 63 end-to-end tests don’t run in CI yet.</p><p class="">In development: resolution cascade, validation gate, assembled pipeline, heal-log evidence store and mutation test bench with scorer; 174 commits between 29 Aug and 9 Nov 2026. Web UI and API not built yet. Licence: Apache-2.0.</p></div>
     </section>
     
     <section class="cs-sec rv" id="repo" aria-labelledby="repo-h">
@@ -847,7 +891,7 @@ web/             (planned) Targets · Task spec editor · Run timeline
 </picture>
       <div>
         <p class="foot-name serif">Bereket Tilahun</p>
-        <p class="foot-meta">Backend engineer for AI agents and LLM systems · Addis Ababa, Ethiopia</p>
+        <p class="foot-meta">AI Engineer building LLM apps, AI agents and RAG, based in Addis Ababa, Ethiopia (UTC+3)</p>
       </div>
     </div>
     <nav class="foot-links" aria-label="Footer">
@@ -859,7 +903,7 @@ web/             (planned) Targets · Task spec editor · Run timeline
   </div>
   <div class="wrap foot-base mono">
     <span>© <span id="year">2026</span> Bereket Tilahun</span>
-    <span>Reviewed 2026-11-21 · No trackers · Project figures link to their source</span>
+    <span>Reviewed 2026-11-21. No trackers. Project figures link to their source.</span>
   </div>
 </footer>
 
@@ -867,7 +911,7 @@ web/             (planned) Targets · Task spec editor · Run timeline
   <div class="drawer-backdrop" data-drawer-close></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
     <div class="drawer-head">
-      <span class="drawer-eyebrow" id="drawer-title"><span class="mono">CLAIM → EVIDENCE</span></span>
+      <span class="drawer-eyebrow" id="drawer-title">Claim and evidence</span>
       <button class="drawer-close" type="button" data-drawer-close aria-label="Close evidence panel"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="drawer-body" id="drawer-body"><!-- rendered by main.js --></div>
