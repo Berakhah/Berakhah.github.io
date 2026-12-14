@@ -102,7 +102,9 @@ for x in items(proj):
     name_c = clean(name)
     href = next((v for k, v in links.items() if name_c.startswith(k)), None)
     label = f'<a href="{href}"><strong>{name_c}</strong></a>' if href else f"<strong>{name_c}</strong>"
-    lis.append(f"<li>{label} {clean(x[rest_i:])}</li>")
+    rest = clean(x[rest_i:])
+    sep = "" if rest.startswith((":", ",", ";", ".")) else " "  # no space before "---" turned into ":"
+    lis.append(f"<li>{label}{sep}{rest}</li>")
 out.append('<section class="resume-role rv"><h2 class="resume-title">Projects</h2>')
 out.append(f'  <p class="resume-org">{clean(intro[0].upper() + intro[1:])}</p>')
 out.append('  <ul class="bullets resume-points">' + "".join(lis) + "</ul>\n</section>")
