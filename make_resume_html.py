@@ -94,7 +94,7 @@ for n, start in enumerate(heads):
 # Projects
 proj = section("Projects")
 intro = re.search(r"\\section\{Projects \\normalfont\\small \((.*?)\)\}", proj).group(1)
-links = {"Agent Perimeter": "/work/agent-perimeter.html", "Ledger Sense": "/work/ledger-sense.html",
+links = {"RLS-Proof RAG": "/work/rls-proof-rag.html", "Agent Perimeter": "/work/agent-perimeter.html", "Ledger Sense": "/work/ledger-sense.html",
          "ShopFast": "/work/shopfast-demo.html"}
 lis = []
 for x in items(proj):
