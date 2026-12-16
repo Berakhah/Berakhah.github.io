@@ -145,7 +145,7 @@
 \section{Projects \normalfont\small (personal, 2026, public on GitHub)}
   \resumeSubHeadingListStart
     \item\resumeItemListStart
-      \resumeItem{\textbf{RLS-Proof RAG} (Apache-2.0) --- multi-tenant \textbf{RAG} on \textbf{pgvector} (hybrid retrieval, cited answers) with a CI harness that proves from DB state no chunk leaks across tenants: caught \textbf{10/10} planted RLS flaws; \textbf{0 leaks in 3,000} probes on the fixed app.}
+      \resumeItem{\textbf{RLS-Proof RAG} (Apache-2.0) --- multi-tenant \textbf{RAG} on \textbf{pgvector}, with a database-state verifier and \textbf{16 planted flaws} across 18 forms. Fixed schema: \textbf{0 leaks in 1,848} answered probes (8 paths). Pinned baselines: existing tools missed \textbf{7 of 13} database-layer flaws; six were not fully tested due to schema-fit limits.}
       \resumeItem{\textbf{Agent Perimeter} (Apache-2.0) --- \textbf{security scanner for MCP servers and AI agents} in Python: \textbf{34 checks in 8 groups}, \textbf{944 test functions}. Ran a passive census of all \textbf{31,953 MCP Registry entries} and analysed a sample of 377 in depth.}
       \resumeItem{\textbf{ShopFast audit} --- demo AI-built \textbf{Supabase + Stripe} store, \textbf{12 planted flaws} (3 Critical, 6 High, 3 Medium), each proven live.}
       \resumeItem{\textbf{Ledger Sense self-audit} --- \textbf{34 findings} in my own invoice pipeline (1 Critical, 15 High, 18 Medium); fixed the Critical.}
