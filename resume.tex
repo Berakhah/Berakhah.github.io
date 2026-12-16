@@ -1,177 +1,121 @@
-\documentclass[letterpaper,11pt]{article}
+%-------------------------------------------------------------
+% Bereket Tilahun - one-page résumé
+% Builds /assets/bereket-tilahun-resume.pdf (pdfLaTeX or XeLaTeX).
+% /resume.html is generated from this file by make_resume_html.py,
+% so keep the \resumeSubheading / \resumeItem / \textbf{Head}{: items} shapes.
+%-------------------------------------------------------------
+\documentclass[letterpaper,10pt]{article}
 
-\usepackage{enumitem}  
-\usepackage{setspace}   
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
+\usepackage{iftex}
+\usepackage[default]{opensans}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \input{glyphtounicode}
+  \pdfgentounicode=1 % ATS-readable text
+\fi
+\usepackage[letterpaper,top=0.35in,bottom=0.3in,left=0.5in,right=0.5in]{geometry}
 \usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
 \usepackage{tabularx}
 \usepackage{fontawesome5}
-\usepackage{multicol}
-\setlength{\multicolsep}{-3.0pt}
-\setlength{\columnsep}{-1pt}
-\input{glyphtounicode}
+\usepackage[hidelinks]{hyperref}
 
-%----------FONT SETTINGS----------
-\usepackage[default,scale=0.9]{opensans} 
-
-% This command makes all \textbf commands use "Semibold" instead of "Bold"
-\renewcommand{\bfdefault}{sb} 
-
-\pagestyle{fancy}
-\fancyhf{} 
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.6in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1.19in}
-\addtolength{\topmargin}{-.7in}
-\addtolength{\textheight}{1.4in}
-
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedright
 \urlstyle{same}
 
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
+% Section headings: bold, full-width rule underneath
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-8pt}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{3pt}{2pt}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\newcommand{\ulink}[2]{\href{#1}{\underline{#2}}}
 
-% Ensure that generate pdf is machine readable/ATS parsable
-\pdfgentounicode=1
+% Role heading: title + dates / organisation + place
+\newcommand{\resumeSubheading}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textbf{#2} \\
+    \small\textit{#3} & \small\textit{#4} \\
+  \end{tabularx}\vspace{-2pt}}
 
-%----------BULLET POINT SETTINGS----------
-\setlist[itemize]{itemsep=2pt, topsep=6pt, parsep=0pt, partopsep=0pt}
-\renewcommand\labelitemi{\small\textbullet} 
-\renewcommand\labelitemii{\small\textbullet}
-
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2.5pt}}
-  }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-0.01pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-
-% Web copy for berakhah.github.io: same as the PDF résumé, without the phone number.
-% /resume.html is generated from this file by make_resume_html.py.
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\resumeItem}[1]{\item #1}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[leftmargin=0.32in,label={\scriptsize\textbullet},itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt]\small}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
 
 \begin{document}
 
-%----------HEADING----------
+%----------------------------- HEADER
 \begin{center}
-    {\LARGE \scshape BEREKET TILAHUN} \\ \vspace{2pt}
-    {\small Secure AI Agent \& RAG Developer \textbar{} AI App Security Audits \textbar{} Python \textbar{} Addis Ababa, Ethiopia (UTC+3) \textbar{} Open to remote} \\ \vspace{2pt}
-    \small
-    \mbox{\href{https://github.com/Berakhah}{\raisebox{-0.2\height}\faGithub\ \underline{github.com/Berakhah}}} ~
-    \mbox{\href{https://berakhah.github.io}{\raisebox{-0.2\height}\faGlobe\ \underline{berakhah.github.io}}}
-    \vspace{-8pt}
+  {\LARGE BEREKET TILAHUN}\\[2pt]
+  \small Secure AI Agent \& RAG Developer --- AI App Security Audits, Python \textbar{} Addis Ababa, Ethiopia (UTC+3) \textbar{} Open to remote\\[2pt]
+  \small
+  \faEnvelope\ \ulink{mailto:berekettilahun77@gmail.com}{berekettilahun77@gmail.com}\enspace
+  \faLinkedin\ \ulink{https://linkedin.com/in/berekettilahun}{linkedin.com/in/berekettilahun}\enspace
+  \faGithub\ \ulink{https://github.com/Berakhah}{github.com/Berakhah}\enspace
+  \faGlobe\ \ulink{https://berakhah.github.io}{berakhah.github.io}\enspace
+  \faBriefcase\ \ulink{https://www.upwork.com/freelancers/~01645da719eb4829ed}{Upwork}
 \end{center}
+\vspace{-9pt}
 
-%-----------EXPERIENCE-----------
+%----------------------------- EXPERIENCE
 \section{Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Senior Software Engineer}{May 2026 -- Present}
-      {DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
-      \resumeItemListStart
-        \item[]\small{Promoted in May 2026; part-time since August 2026.}
-      \resumeItemListEnd
 
-    \resumeSubheading
-      {Software Engineer}{Jul 2023 -- Apr 2026}
-      {DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
-      \resumeItemListStart
-        \resumeItem{Hardened \textbf{47 API endpoints} (schema validation, parameterized queries, rate limiting, \textbf{Bandit}/\textbf{pip-audit} gates); closed \textbf{9 High/Critical} findings from reviews and dependency scans.}
-        \resumeItem{\textbf{Led a Zero Trust migration} to \textbf{Keycloak}, moving services one at a time: replaced \textbf{11 long-lived secrets} with 5-minute, audience-scoped \textbf{OIDC} tokens via token exchange.}
-        \resumeItem{Made \textbf{Trivy} image scans a hard deploy gate and built an \textbf{append-only audit pipeline}; incident reconstruction now takes \textbf{under 20 minutes}.}
-        \resumeItem{Built and operated a \textbf{15-service} async Python platform on \textbf{FastAPI} and \textbf{Django REST}; added \textbf{Redis caching} (84\% hit rate) that cut p95 latency from \textbf{340\,ms to 195\,ms} at 420 req/min peak.}
-        \resumeItem{\textbf{Architected an LLM evaluation pipeline} and CI gate that scores code submissions on correctness, reliability and runtime across \textbf{Python, JavaScript, Java, C++ and Rust}; runs as an automated quality gate on \textbf{11 production services} and cut manual review time by \textbf{40\%}.}
-        \resumeItem{Designed an \textbf{automated benchmark-curation pipeline} over \textbf{PostgreSQL} telemetry and \textbf{Redis} event streams, producing \textbf{1,200+ labeled records} for fine-tuning and cutting mean time to detect model-quality regressions by \textbf{30\%}.}
-        \resumeItem{Deployed LLM evaluation services on \textbf{AWS} (EC2, S3, role-scoped IAM, VPC isolation) across \textbf{11 staging/production pairs}; rollback time fell \textbf{35\%}.}
-      \resumeItemListEnd
+\resumeSubheading{Senior Software Engineer}{May 2026 -- Present}{DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
+\resumeItemListStart
+  \item[]\small{Promoted in May 2026; part-time (about 20 hours a week) since August 2026.}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Full Stack Developer}{Mar 2022 -- Jun 2023}
-      {DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
-      \resumeItemListStart
-        \resumeItem{Triaged \textbf{10--12 Tier-1 incidents daily} across Python, Java and C++ services; wrote runbooks and automated health checks that cut recurring failures by \textbf{15\%}.}
-        \resumeItem{Scanned \textbf{10+ production Linux hosts} with \textbf{OpenSCAP} and fixed \textbf{23 misconfigurations}, including credential backup files readable by every user.}
-        \resumeItem{Set observability baselines (\textbf{Prometheus/Grafana}, ELK, Zabbix) later adopted in \textbf{3 production environments}.}
-      \resumeItemListEnd
+\resumeSubheading{Software Engineer}{Jul 2023 -- Apr 2026}{DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
+\resumeItemListStart
+  \resumeItem{Hardened \textbf{47 API endpoints} (schema validation, parameterized queries, rate limiting, \textbf{Bandit}/\textbf{pip-audit} gates); closed \textbf{9 High/Critical} findings.}
+  \resumeItem{\textbf{Led a Zero Trust migration to Keycloak}, service by service: replaced \textbf{11 long-lived secrets} with 5-minute, audience-scoped \textbf{OIDC} tokens via token exchange.}
+  \resumeItem{Made \textbf{Trivy} image scans a hard deploy gate and built an \textbf{append-only audit pipeline}; incident reconstruction now takes \textbf{under 20 minutes}.}
+  \resumeItem{Built and operated a \textbf{15-service} async Python platform on \textbf{FastAPI} and \textbf{Django REST}; added \textbf{Redis caching} (84\% hit rate) that cut p95 latency from \textbf{340\,ms to 195\,ms} at 420 req/min peak.}
+  \resumeItem{\textbf{Architected an LLM evaluation pipeline} and CI gate that scores code on correctness, reliability and runtime across \textbf{Python, JavaScript, Java, C++ and Rust}; runs on \textbf{11 production services} and cut manual review time by \textbf{40\%}.}
+  \resumeItem{Designed a \textbf{benchmark-curation pipeline} over \textbf{PostgreSQL} telemetry and \textbf{Redis} streams, producing \textbf{1,200+ labeled records} for fine-tuning and cutting mean time to detect model-quality regressions by \textbf{30\%}.}
+  \resumeItem{Deployed LLM evaluation services on \textbf{AWS} (EC2, S3, role-scoped IAM, VPC isolation) across \textbf{11 staging/production pairs}; rollback time fell \textbf{35\%}.}
+\resumeItemListEnd
 
-    \resumeSubheading
-      {Freelance Backend Engineer (part-time)}{Mar 2021 -- Jun 2023}
-      {Independent, for small organizations}{Remote}
-      \resumeItemListStart
-        \resumeItem{Built backends on \textbf{FastAPI}, \textbf{Django REST} and \textbf{Spring Boot}, with \textbf{React}/\textbf{Node.js} frontends.}
-        \resumeItem{Engineered a \textbf{multilingual code-search backend} with \textbf{BM25} and \textbf{TF-IDF} retrieval over Python, Java, C++ and Rust corpora, with authorization checked before every query and \textbf{AES-256} tenant-scoped encryption at rest.}
-        \resumeItem{Designed an \textbf{agent-assisted evaluation pipeline} with async Python workers and \textbf{LLM-generated test scaffolds} covering API contract checks, implementation correctness and production monitoring across \textbf{12 services}; throughput rose \textbf{18\%}.}
-        \resumeItem{Built a \textbf{real-time evaluation platform} with PostgreSQL optimistic locking, async orchestration and a \textbf{WebSocket} notification layer; p95 latency fell from \textbf{210\,ms to 48\,ms} under 85 concurrent connections.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
-\vspace{-14pt}
+\resumeSubheading{Full Stack Developer}{Mar 2022 -- Jun 2023}{DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
+\resumeItemListStart
+  \resumeItem{Triaged \textbf{10--12 Tier-1 incidents daily} across Python, Java and C++ services; runbooks and health checks cut recurring failures by \textbf{15\%}.}
+  \resumeItem{Scanned \textbf{10+ production Linux hosts} with \textbf{OpenSCAP} and fixed \textbf{23 misconfigurations}, including credential backup files readable by all users.}
+  \resumeItem{Set observability baselines (\textbf{Prometheus/Grafana}, ELK, Zabbix) later adopted in \textbf{3 production environments}.}
+\resumeItemListEnd
 
-%-----------PROJECTS-----------
+\resumeSubheading{Freelance Backend Engineer (part-time)}{Mar 2021 -- Jun 2023}{Independent, for small organizations}{Remote}
+\resumeItemListStart
+  \resumeItem{Built backends on \textbf{FastAPI}, \textbf{Django REST} and \textbf{Spring Boot}, with \textbf{React}/\textbf{Node.js} frontends.}
+  \resumeItem{Built a \textbf{multilingual code-search backend} with \textbf{BM25} and \textbf{TF-IDF} over Python, Java, C++ and Rust; authorization checked before every query and \textbf{AES-256} tenant-scoped encryption at rest.}
+  \resumeItem{Designed an \textbf{agent-assisted evaluation pipeline} with async workers and \textbf{LLM-generated test scaffolds} across \textbf{12 services}; throughput rose \textbf{18\%}.}
+  \resumeItem{Built a \textbf{real-time evaluation platform} (PostgreSQL optimistic locking, async orchestration, \textbf{WebSockets}); p95 latency fell from \textbf{210\,ms to 48\,ms} under 85 concurrent connections.}
+\resumeItemListEnd
+
+%----------------------------- PROJECTS
 \section{Projects \normalfont\small (personal, 2026, public on GitHub)}
-  \resumeSubHeadingListStart
-    \item\resumeItemListStart
-      \resumeItem{\textbf{RLS-Proof RAG} (Apache-2.0) --- multi-tenant \textbf{RAG} on \textbf{pgvector}, with a database-state verifier and \textbf{16 planted flaws} across 18 forms. Fixed schema: \textbf{0 leaks in 1,848} answered probes (8 paths). Pinned baselines: existing tools missed \textbf{7 of 13} database-layer flaws; six were not fully tested due to schema-fit limits.}
-      \resumeItem{\textbf{Agent Perimeter} (Apache-2.0) --- \textbf{security scanner for MCP servers and AI agents} in Python: \textbf{34 checks in 8 groups}, \textbf{944 test functions}. Ran a passive census of all \textbf{31,953 MCP Registry entries} and analysed a sample of 377 in depth.}
-      \resumeItem{\textbf{ShopFast audit} --- demo AI-built \textbf{Supabase + Stripe} store, \textbf{12 planted flaws} (3 Critical, 6 High, 3 Medium), each proven live.}
-      \resumeItem{\textbf{Ledger Sense self-audit} --- \textbf{34 findings} in my own invoice pipeline (1 Critical, 15 High, 18 Medium); fixed the Critical.}
-    \resumeItemListEnd
-  \resumeSubHeadingListEnd
-\vspace{-14pt}
+\resumeItemListStart
+  \resumeItem{\textbf{RLS-Proof RAG} (Apache-2.0) --- \textbf{multi-tenant RAG on pgvector} with a database-state verifier and \textbf{16 planted flaws} across 18 forms: \textbf{0 leaks in 1,848} answered probes (8 paths). Existing tools missed \textbf{7 of 13} DB-layer flaws (6 not fully tested).}
+  \resumeItem{\textbf{Agent Perimeter} (Apache-2.0) --- \textbf{security scanner for MCP servers and AI agents} in Python: \textbf{34 checks in 8 groups}, \textbf{944 test functions}. Passive census of all \textbf{31,953 MCP Registry entries}; 377 sampled in depth.}
+  \resumeItem{\textbf{ShopFast audit} --- security audit of a demo AI-built \textbf{Supabase + Stripe} store: \textbf{12 planted flaws} (3 Critical, 6 High, 3 Medium), each proven live.}
+  \resumeItem{\textbf{Ledger Sense self-audit} --- audited my own invoice pipeline: \textbf{34 findings} (1 Critical, 15 High, 18 Medium); reproduced and fixed the Critical.}
+\resumeItemListEnd
 
-%-----------SKILLS-----------
+%----------------------------- SKILLS
 \section{Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{AI \& LLM Systems}{: \textbf{LLM Integration \& Evaluation Pipelines}, \textbf{MCP} (servers, registry, security), Agent Tool-Use Security, Agent-Assisted Workflows, Retrieval (BM25 / TF-IDF), Prompt Engineering, Fine-Tuning Data Curation, Benchmarking} \\
-     \textbf{Languages}{: \textbf{Python}, \textbf{TypeScript}, \textbf{SQL}; familiar: JavaScript, Java, C++, Rust} \\
-     \textbf{Backend}{: \textbf{FastAPI}, Django REST, Spring Boot, Node.js, Next.js, SQLAlchemy + Alembic, Async Python, WebSockets, REST APIs} \\
-     \textbf{Data}{: \textbf{PostgreSQL} (incl. row-level security), \textbf{Redis}, SQL Server} \\
-     \textbf{Cloud \& DevOps}{: \textbf{AWS} (EC2, S3, IAM, VPC, ALB), \textbf{Docker} \& Compose, GitHub Actions, CI/CD, Linux, Prometheus / Grafana, ELK} \\
-     \textbf{Security}{: \textbf{Keycloak / OIDC token exchange}, Zero Trust, JWT, RBAC / ABAC, OWASP Top 10, Trivy, Bandit, pip-audit, OpenSCAP} \\
-    }}
- \end{itemize}
- \vspace{-16pt}
+{\small
+\begin{tabularx}{\textwidth}{@{\hspace{0.1in}}X@{}}
+\textbf{AI \& LLM Systems}{: \textbf{LLM Integration \& Evaluation}, \textbf{MCP}, Agent Tool-Use Security, Agent-Assisted Workflows, RAG (pgvector), BM25 / TF-IDF Retrieval, Prompt Engineering, Fine-Tuning Data Curation, Benchmarking} \\
+\textbf{Languages}{: \textbf{Python}, \textbf{TypeScript}, SQL; familiar with JavaScript, Java, C++, Rust} \\
+\textbf{Backend}{: \textbf{FastAPI}, Django REST, Spring Boot, Node.js, Next.js, SQLAlchemy + Alembic, Async Python, WebSockets, REST} \\
+\textbf{Data}{: \textbf{PostgreSQL} (incl. row-level security), \textbf{Redis}, SQL Server} \\
+\textbf{Cloud \& DevOps}{: \textbf{AWS} (EC2, S3, IAM, VPC, ALB), \textbf{Docker} \& Compose, GitHub Actions, CI/CD, Linux, Prometheus / Grafana, ELK} \\
+\textbf{Security}{: \textbf{Keycloak / OIDC token exchange}, Zero Trust, JWT, RBAC / ABAC, OWASP Top 10, Trivy, Bandit, pip-audit, OpenSCAP} \\
+\end{tabularx}}
 
-%-----------EDUCATION-----------
+%----------------------------- EDUCATION
 \section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {B.Sc. Computer Science}{Graduated Jul 2026}
-      {HiLCoE School of Computer Science \& Technology}{Addis Ababa, Ethiopia}
-  \resumeSubHeadingListEnd
- \vspace{-30pt}
+\resumeSubheading{B.Sc. Computer Science}{Jan 2021 -- Jul 2026}{HiLCoE School of Computer Science \& Technology}{Addis Ababa, Ethiopia}
 
 \end{document}
