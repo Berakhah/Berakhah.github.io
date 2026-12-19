@@ -126,7 +126,7 @@ ed = section("Education")
 k = ed.index("\\resumeSubheading")
 (deg, dates, school, place), _ = args(ed, k + len("\\resumeSubheading"), 4)
 out.append('<section class="resume-role rv"><h2 class="resume-title">Education</h2>'
-           f'<p class="resume-org">{clean(deg)}, {clean(school)}, {clean(place)} · {clean(dates)}</p></section>')
+           f'<p class="resume-org">{clean(deg)}, {clean(school)}, {clean(place)}' + (f' · {clean(dates)}' if clean(dates).strip() else '') + '</p></section>')
 
 body = "\n".join(out)
 page = open(html_path, encoding="utf-8").read()
