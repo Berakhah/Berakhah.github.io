@@ -121,6 +121,17 @@ runs = "".join(f'<div class="stack-run"><p class="stack-h">{clean(h)}</p><p clas
                for h, v in rows)
 out.append(f'<section class="resume-role rv"><h2 class="resume-title">Skills</h2>\n  <div class="stack-runs">{runs}</div>\n</section>')
 
+# Certifications
+ce = section("Certifications")
+ce_intro = re.search(r"\\section\{Certifications \\normalfont\\small \((.*?)\)\}", ce).group(1)
+lis = []
+for m in re.finditer(r"^\\cert\{", ce, re.M):
+    (name, issuer, note, url), _ = args(ce, m.start() + len("\\cert"), 4)
+    lis.append(f'<li><a href="{html.escape(url)}" rel="noopener"><strong>{clean(name)}</strong></a>, {clean(issuer)}' + (f' ({clean(note)})' if note else '') + '</li>')
+out.append('<section class="resume-role rv"><h2 class="resume-title">Certifications</h2>\n'
+           f'  <p class="resume-org">{clean(ce_intro[0].upper() + ce_intro[1:])}</p>\n'
+           '  <ul class="bullets resume-points">' + "".join(lis) + "</ul>\n</section>")
+
 # Education
 ed = section("Education")
 k = ed.index("\\resumeSubheading")
