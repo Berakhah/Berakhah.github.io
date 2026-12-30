@@ -4,7 +4,7 @@ Usage: python3 make_resume_html.py resume.tex resume.html
 
 Understands the Jake's-style macros used in resume.tex:
   \\resumeSubheading{title}{dates}{org}{place}, \\resumeItem{...}, \\item[] notes,
-  a Skills block of \\textbf{Head}{: items} lines, and \\cert{name}{issuer}{dates}{url} rows.
+  a Skills block of \\textbf{Head}{: items} lines, and \\cert{name}{issuer}{url} rows.
 """
 import html, re, sys
 
@@ -107,10 +107,10 @@ out.append(f'<section class="resume-role rv"><h2 class="resume-title">Skills</h2
 ce = section("Certifications")
 rows = []
 for m in re.finditer(r"^\\cert\{", ce, re.M):
-    (name, issuer, dates, url), _ = args(ce, m.start() + len("\\cert"), 4)
-    rows.append(f'<div class="stack-run"><div class="resume-role-head"><p class="stack-items"><a href="{html.escape(url)}" rel="noopener" '
+    (name, issuer, url), _ = args(ce, m.start() + len("\\cert"), 3)
+    rows.append(f'<div class="stack-run"><p class="stack-items"><a href="{html.escape(url)}" rel="noopener" '
                 f'style="text-decoration:underline;text-underline-offset:.2em">{clean(name)}</a></p>'
-                f'<span class="resume-range mono">{clean(dates)}</span></div><p class="resume-org">{clean(issuer)}</p></div>')
+                f'<p class="resume-org">{clean(issuer)}</p></div>')
 out.append('<section class="resume-role rv"><h2 class="resume-title">Certifications</h2>\n  <div class="stack-runs">'
            + "".join(rows) + "</div>\n</section>")
 
