@@ -4,7 +4,7 @@ Usage: python3 make_resume_html.py resume.tex resume.html
 
 Understands the Jake's-style macros used in resume.tex:
   \\resumeSubheading{title}{dates}{org}{place}, \\resumeItem{...}, \\item[] notes,
-  a Projects section of \\resumeItem bullets, and a Skills block of \\textbf{Head}{: items} lines.
+  a Skills block of \\textbf{Head}{: items} lines, and \\cert{name}{issuer}{dates}{url} rows.
 """
 import html, re, sys
 
@@ -91,24 +91,6 @@ for n, start in enumerate(heads):
         out.append('  <ul class="bullets resume-points">' + "".join(f"<li>{clean(x)}</li>" for x in pts) + "</ul>")
     out.append("</section>")
 
-# Projects
-proj = section("Projects")
-intro = re.search(r"\\section\{Projects \\normalfont\\small \((.*?)\)\}", proj).group(1)
-links = {"RLS-Proof RAG": "/work/rls-proof-rag.html", "Agent Perimeter": "/work/agent-perimeter.html", "Ledger Sense": "/work/ledger-sense.html",
-         "ShopFast": "/work/shopfast-demo.html"}
-lis = []
-for x in items(proj):
-    (name,), rest_i = args(x, x.index("\\textbf") + len("\\textbf"), 1)
-    name_c = clean(name)
-    href = next((v for k, v in links.items() if name_c.startswith(k)), None)
-    label = f'<a href="{href}"><strong>{name_c}</strong></a>' if href else f"<strong>{name_c}</strong>"
-    rest = clean(x[rest_i:])
-    sep = "" if rest.startswith((":", ",", ";", ".")) else " "  # no space before "---" turned into ":"
-    lis.append(f"<li>{label}{sep}{rest}</li>")
-out.append('<section class="resume-role rv"><h2 class="resume-title">Projects</h2>')
-out.append(f'  <p class="resume-org">{clean(intro[0].upper() + intro[1:])}</p>')
-out.append('  <ul class="bullets resume-points">' + "".join(lis) + "</ul>\n</section>")
-
 # Skills
 sk = section("Skills")
 rows = []
@@ -123,14 +105,14 @@ out.append(f'<section class="resume-role rv"><h2 class="resume-title">Skills</h2
 
 # Certifications
 ce = section("Certifications")
-ce_intro = re.search(r"\\section\{Certifications \\normalfont\\small \((.*?)\)\}", ce).group(1)
-lis = []
+rows = []
 for m in re.finditer(r"^\\cert\{", ce, re.M):
-    (name, issuer, note, url), _ = args(ce, m.start() + len("\\cert"), 4)
-    lis.append(f'<li><a href="{html.escape(url)}" rel="noopener"><strong>{clean(name)}</strong></a>, {clean(issuer)}' + (f' ({clean(note)})' if note else '') + '</li>')
-out.append('<section class="resume-role rv"><h2 class="resume-title">Certifications</h2>\n'
-           f'  <p class="resume-org">{clean(ce_intro[0].upper() + ce_intro[1:])}</p>\n'
-           '  <ul class="bullets resume-points">' + "".join(lis) + "</ul>\n</section>")
+    (name, issuer, dates, url), _ = args(ce, m.start() + len("\\cert"), 4)
+    rows.append(f'<div class="stack-run"><div class="resume-role-head"><p class="stack-items"><a href="{html.escape(url)}" rel="noopener" '
+                f'style="text-decoration:underline;text-underline-offset:.2em">{clean(name)}</a></p>'
+                f'<span class="resume-range mono">{clean(dates)}</span></div><p class="resume-org">{clean(issuer)}</p></div>')
+out.append('<section class="resume-role rv"><h2 class="resume-title">Certifications</h2>\n  <div class="stack-runs">'
+           + "".join(rows) + "</div>\n</section>")
 
 # Education
 ed = section("Education")
