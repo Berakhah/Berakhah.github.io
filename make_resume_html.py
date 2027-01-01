@@ -48,7 +48,8 @@ def clean(s: str) -> str:
     s = s.replace(" --- ", ": ").replace("---", ": "); s = re.sub(r"\s*--\s*", " to ", s)
     for _ in range(3):
         s = re.sub(r"\\(?:textbf|textit|underline|small|normalfont)\{([^{}]*)\}", r"\1", s)
-    s = re.sub(r"\\(small|normalfont|vspace\{[^}]*\}|par)\b", "", s)
+    s = re.sub(r"\\(?:vspace\{[^}]*\}|(?:small|normalfont|par)\b)", "", s)
+    s = re.sub(r"\\href\{[^{}]*\}\{([^{}]*)\}", r"\1", s)
     s = s.replace("{", "").replace("}", "")
     s = re.sub(r"\s+", " ", s).strip()
     return html.escape(s, quote=False)
@@ -71,6 +72,10 @@ def items(block: str):
 
 
 out = []
+
+# Summary
+summ = section("Summary").split("}", 1)[1]
+out.append(f'<section class="resume-role rv"><h2 class="resume-title">Summary</h2><p>{clean(summ)}</p></section>')
 
 # Experience
 exp = section("Experience")

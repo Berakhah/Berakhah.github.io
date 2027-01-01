@@ -17,18 +17,18 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{0pt}
 \raggedright
+\hyphenpenalty=10000
 \urlstyle{same}
 
 % Section headings: bold, full-width rule underneath
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-8pt}\rule{\textwidth}{0.5pt}]
-\titlespacing*{\section}{0pt}{3pt}{2pt}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
 
 \newcommand{\ulink}[2]{\href{#1}{\underline{#2}}}
 
@@ -37,48 +37,52 @@
   \begin{tabularx}{\textwidth}{@{}X r@{}}
     \textbf{#1} & \textbf{#2} \\
     \small\textit{#3} & \small\textit{#4} \\
-  \end{tabularx}\vspace{-2pt}}
+  \end{tabularx}\vspace{4pt}}
 
 \newcommand{\resumeItem}[1]{\item #1}
 % Certification row: linked name, issuer
-\newcommand{\cert}[3]{{\small\hspace*{0.1in}\href{#3}{\textbf{#1}}, \textit{#2}\par}\vspace{1.5pt}}
+\newcommand{\cert}[3]{{\small\href{#3}{\textbf{#1}}, \textit{#2}\par}\vspace{1.5pt}}
 \newcommand{\resumeItemListStart}{%
-  \begin{itemize}[leftmargin=0.32in,label={\scriptsize\textbullet},itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt]\small}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+  \begin{itemize}[leftmargin=0.32in,label={\scriptsize\textbullet},itemsep=2pt,parsep=0pt,topsep=0pt,partopsep=0pt]\small}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{7pt}}
 
 \begin{document}
 
 %----------------------------- HEADER
 \begin{center}
   {\LARGE BEREKET TILAHUN}\\[2pt]
-  \small Secure AI Agent \& RAG Developer --- AI App Security Audits, Python \textbar{} Addis Ababa, Ethiopia (UTC+3) \textbar{} Open to remote\\[2pt]
+  \small AI Security Engineer \textbar{} Application Security \textbar{} Python \textbar{} Addis Ababa, Ethiopia (UTC+3), remote \textbar{} Available now\\[2pt]
   \small
-  \faGithub\ \ulink{https://github.com/Berakhah}{github.com/Berakhah}\enspace
-  \faGlobe\ \ulink{https://berakhah.github.io}{berakhah.github.io}\enspace
-  \faBriefcase\ \ulink{https://www.upwork.com/freelancers/~01645da719eb4829ed}{Upwork}
+  \ulink{mailto:berekettilahun77@gmail.com}{berekettilahun77@gmail.com} \textbar{}
+  \ulink{tel:+251939581519}{+251 939 581 519} \textbar{}
+  \ulink{https://www.linkedin.com/in/berekettilahun}{LinkedIn} \textbar{}
+  \ulink{https://github.com/Berakhah}{github.com/Berakhah} \textbar{}
+  \ulink{https://berakhah.github.io/}{berakhah.github.io}
 \end{center}
 \vspace{-9pt}
+
+%----------------------------- SUMMARY
+\section{Summary}
+{\small Application security engineer and Python developer. I build AI systems, test them for attacks and fix what I find.\par}
+\vspace{2pt}
 
 %----------------------------- EXPERIENCE
 \section{Experience}
 
-\resumeSubheading{Application Security Engineer}{2026 -- Present}{Freelance and open source}{Addis Ababa / Remote}
+\resumeSubheading{AI \& Application Security Engineer (Freelance)}{Sep 2026 -- Present}{Independent and open source}{Addis Ababa / Remote}
 \resumeItemListStart
   \resumeItem{Protected a client’s AI support agent from prompt injection and MCP tool misuse. Used human approval, restricted database access and security tests on every pull request.}
-  \resumeItem{Created an open-source security scanner that finds flaws in MCP servers and AI agents.}
+  \resumeItem{Created an \href{https://github.com/Berakhah/agent-perimeter}{open-source security scanner} that finds flaws in MCP servers and AI agents.}
   \resumeItem{Built layered access control with server-side role checks, default-deny row-level security in PostgreSQL, single sign-on, administrator MFA and a full audit trail.}
-  \resumeItem{Built and tested an open-source RAG chatbot that keeps each customer’s documents private.}
-  \resumeItem{Audited client applications for weak permissions, injection and exposed secrets. Published an open-source sample audit with a proof and a fix for each flaw.}
-  \resumeItem{Developed a working open-source Zero Trust system that checks API requests to stop stolen tokens.}
-  \resumeItem{Designed an ERP system for a multi-country group, with separation of duties and payment approval limits.}
-  \resumeItem{Built an open-source evaluation system that measures how accurately AI models read documents.}
-  \resumeItem{Built open-source tools that extract and check invoice and portal data.}
+  \resumeItem{Built and tested an \href{https://github.com/Berakhah/rls-proof-rag}{open-source RAG chatbot} that keeps each customer’s documents private.}
+  \resumeItem{Audited client applications for weak permissions, injection and exposed secrets. Published an \href{https://github.com/Berakhah/shopfast-demo}{open-source sample audit} with a proof and a fix for each flaw.}
+  \resumeItem{Developed a working \href{https://github.com/Berakhah/aztdp}{open-source Zero Trust system} that checks API requests to stop stolen tokens.}
+  \resumeItem{Built an \href{https://github.com/Berakhah/ground-truth}{open-source evaluation system} that measures how accurately AI models read documents.}
+  \resumeItem{Built open-source tools that extract and check \href{https://github.com/Berakhah/ledger-sense}{invoice} and \href{https://github.com/Berakhah/selector-drift}{portal} data.}
   \resumeItem{Integrated locally hosted AI into client systems, and managed deployment, backup and restore.}
 \resumeItemListEnd
 
-\resumeSubheading{Senior Software Engineer}{May 2026 -- Nov 2026}{DZ Software Engineering PLC (part-time from Aug 2026)}{Addis Ababa, Ethiopia}
-
-\resumeSubheading{Software Engineer}{Jul 2023 -- May 2026}{DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
+\resumeSubheading{Software Engineer}{Jul 2023 -- Nov 2026}{DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
 \resumeItemListStart
   \resumeItem{Built and operated an async Python platform on FastAPI and Django REST, and added Redis caching that cut response times under peak load.}
   \resumeItem{Designed an LLM evaluation pipeline on AWS that checks code before release and reduces manual review.}
@@ -86,37 +90,31 @@
   \resumeItem{Hardened production APIs, closed High and Critical findings, and added Trivy scans as a deployment gate.}
 \resumeItemListEnd
 
-\resumeSubheading{Full Stack Developer}{Mar 2022 -- Jun 2023}{DZ Software Engineering PLC}{Addis Ababa, Ethiopia}
+\resumeSubheading{Full Stack \& Backend Developer}{Mar 2021 -- Jun 2023}{DZ Software Engineering PLC (from Mar 2022) and part-time freelance}{Addis Ababa / Remote}
 \resumeItemListStart
-  \resumeItem{Resolved production incidents daily across Python, Java and C++ services, and used runbooks and health checks to reduce repeat failures.}
+  \resumeItem{Developed backends for small organizations with FastAPI, Django REST and Spring Boot, including an encrypted code-search service.}
+  \resumeItem{Resolved production incidents daily at DZ across Python, Java and C++ services, and used runbooks and health checks to reduce repeat failures.}
   \resumeItem{Scanned Linux servers with OpenSCAP and corrected unsafe settings, including exposed credential backups.}
-\resumeItemListEnd
-
-\resumeSubheading{Freelance Backend Engineer (part-time)}{Mar 2021 -- Jun 2023}{Independent, for small organizations}{Remote}
-\resumeItemListStart
-  \resumeItem{Developed backends with FastAPI, Django REST and Spring Boot, including an encrypted code-search service.}
 \resumeItemListEnd
 
 %----------------------------- SKILLS
 \section{Skills}
 {\small
-\begin{tabularx}{\textwidth}{@{\hspace{0.1in}}X@{}}
-\textbf{AI \& LLM Systems}{: \textbf{LLM Integration \& Evaluation}, \textbf{MCP}, Agent Tool-Use Security, Agent-Assisted Workflows, RAG (pgvector), BM25 / TF-IDF Retrieval, Prompt Engineering, Fine-Tuning Data Curation, Benchmarking} \\
-\textbf{Languages}{: \textbf{Python}, \textbf{TypeScript}, SQL; familiar with JavaScript, Java, C++, Rust} \\
-\textbf{Backend}{: \textbf{FastAPI}, Django REST, Spring Boot, Node.js, Next.js, SQLAlchemy + Alembic, Async Python, WebSockets, REST} \\
-\textbf{Data}{: \textbf{PostgreSQL} (incl. row-level security), \textbf{Redis}, SQL Server} \\
-\textbf{Cloud \& DevOps}{: \textbf{AWS} (EC2, S3, IAM, VPC, ALB), \textbf{Docker} \& Compose, GitHub Actions, CI/CD, Linux, Prometheus / Grafana, ELK} \\
-\textbf{Security}{: \textbf{Keycloak / OIDC token exchange}, Zero Trust, JWT, RBAC / ABAC, OWASP Top 10, Trivy, Bandit, pip-audit, OpenSCAP} \\
+\begin{tabularx}{\textwidth}{@{}X@{}}
+\textbf{Security}{: MCP Security, Prompt Injection Testing, Penetration Testing, Code Review, OWASP API Security Top 10, Zero Trust, Keycloak / OIDC, RBAC, Supabase Row-Level Security, Trivy, OpenSCAP} \\
+\textbf{AI \& LLM Systems}{: AI Agents, RAG (pgvector), LLM Evaluation, Claude API, OpenAI API, Document Data Extraction} \\
+\textbf{Backend \& Data}{: Python, TypeScript, SQL, FastAPI, Django REST, Next.js, PostgreSQL, Redis, some Java, C++, Rust} \\
+\textbf{Cloud \& DevOps}{: AWS, Docker, GitHub Actions, CI/CD, Linux, Prometheus / Grafana, ELK} \\
 \end{tabularx}}
 
 %----------------------------- CERTIFICATIONS
 \section{Certifications}
 % one \cert{name}{issuer}{credential URL} per line, also read by make_resume_html.py
+\cert{API Penetration Testing}{APIsec University}{https://www.credly.com/badges/8941eb0a-e30e-49c4-9066-1709785a33a6/public_url}
+\cert{Foundations of AI-Based Application Exploitability}{APIsec University}{https://www.credly.com/badges/0cbe4f40-2a50-45e3-ba54-9898e884eb8d/public_url}
 \cert{MCP Security Fundamentals}{AI Security University}{https://aisec.university/verify/0bad041f-05c3-4dc8-b2c0-03dff724fb98}
-\cert{OWASP API Security Top 10}{APIsec University}{https://www.credly.com/badges/58296408-22c4-4777-bf67-dfd9919ee3b3}
-\cert{Secure AI/ML-Driven Software Development (LFEL1012)}{The Linux Foundation}{https://www.credly.com/badges/2e2b33ab-b2d6-43e4-bd54-84203a762e2e}
-\cert{AI Fluency: Framework and foundations}{Anthropic}{https://academy.claude.com/verify/a9bfe9ed596de7656d9d87724d1ebc24}
-\cert{AI Foundations}{OpenAI}{https://oaiacademy.credential.net/5a7a5f44-cd87-4126-9520-bc427ff94ef6}
+\cert{OWASP API Security Top 10}{APIsec University}{https://www.credly.com/badges/58296408-22c4-4777-bf67-dfd9919ee3b3/public_url}
+\cert{LFEL1012: Secure AI/ML-Driven Software Development}{The Linux Foundation}{https://www.credly.com/badges/2e2b33ab-b2d6-43e4-bd54-84203a762e2e/public_url}
 \vspace{2pt}
 
 %----------------------------- EDUCATION
