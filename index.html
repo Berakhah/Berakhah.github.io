@@ -691,6 +691,23 @@ button:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed;
   .trio-col { padding-right: 0; }
   .trio-col + .trio-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); margin-top: 2rem; }
 }
+/* contact rows: icon, label, value, arrow */
+.contact-links a { display: grid; grid-template-columns: 1.25rem 5.5rem minmax(0, 1fr) 1.1rem; align-items: center; gap: 1rem; min-height: 4rem; padding: .75rem 0; font-size: 1.0625rem; }
+.contact-links .c-ico { width: 1.25rem; height: 1.25rem; color: var(--muted); transition: color var(--t-fast); }
+.contact-links .c-label { font-size: var(--fs--1); color: var(--muted); }
+.contact-links .c-val { font-weight: 500; font-variant-ligatures: none; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.contact-links .c-go { width: 1.1rem; height: 1.1rem; color: var(--muted); transition: transform var(--t-fast) var(--ease), color var(--t-fast); }
+.contact-links a:hover { color: inherit; border-bottom-color: var(--ink); }
+.contact-links a:hover :is(.c-ico, .c-go) { color: var(--signal-cta); }
+.contact-links a:hover .c-go { transform: translateX(3px); }
+.contact-grid .tiers tr:first-child :is(th, td) { border-top-color: var(--ink); }
+.contact-grid .tiers :is(th, td) { padding-block: 0; height: 4rem; }
+@media (max-width: 36em) {
+  .contact-links a { grid-template-columns: 1.25rem minmax(0, 1fr) 1.1rem; row-gap: .15rem; }
+  .contact-links .c-ico, .contact-links .c-go { grid-row: 1 / 3; }
+  .contact-links .c-label, .contact-links .c-val { grid-column: 2; }
+  .contact-links .c-go { grid-column: 3; }
+}
 </style>
 <link rel="canonical" href="https://berakhah.github.io/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Bereket Tilahun", "jobTitle": "AI Security Engineer", "description": "Application security engineer and Python developer.", "url": "https://berakhah.github.io/", "email": "mailto:berekettilahun77@gmail.com", "telephone": "+251939581519", "image": "https://berakhah.github.io/assets/img/bereket-1200.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Addis Ababa", "addressCountry": "ET"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "HiLCoE School of Computer Science & Technology"}, "sameAs": ["https://github.com/Berakhah", "https://www.linkedin.com/in/berekettilahun"], "knowsAbout": ["MCP Security", "Prompt Injection Testing", "Application Security", "Penetration Testing", "OWASP API Security Top 10", "Zero Trust", "Keycloak", "OIDC", "Row-Level Security", "AI Agents", "RAG", "LLM Evaluation", "Python", "FastAPI", "PostgreSQL"]}</script>
@@ -1240,15 +1257,15 @@ button:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed;
     <p class="section-intro rv" style="margin-bottom:2.5rem">Tell me what you’re building and what worries you about it. Email me, or send a message on LinkedIn.</p>
     <div class="contact-grid">
     <div class="contact-links rv">
-      <a href="mailto:berekettilahun77@gmail.com"><span>berekettilahun77@gmail.com</span><span class="mono">EMAIL</span></a>
-      <a href="tel:+251939581519"><span>+251 939 581 519</span><span class="mono">PHONE</span></a>
-      <a href="https://www.linkedin.com/in/berekettilahun" rel="noopener" target="_blank"><span>linkedin.com/in/berekettilahun</span><span class="mono">LINKEDIN</span></a>
-      <a href="https://github.com/Berakhah" rel="noopener" target="_blank"><span>github.com/Berakhah</span><span class="mono">GITHUB</span></a>
-      <a href="/resume.html"><span>Résumé, web page and PDF</span><span class="mono">RÉSUMÉ</span></a>
+      <a href="mailto:berekettilahun77@gmail.com"><svg class="icon c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span class="c-label">Email</span><span class="c-val">berekettilahun77@gmail.com</span><svg class="icon c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="tel:+251939581519"><svg class="icon c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg><span class="c-label">Phone</span><span class="c-val">+251 939 581 519</span><svg class="icon c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="https://www.linkedin.com/in/berekettilahun" rel="noopener" target="_blank"><svg class="icon c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2.500"/><path d="M8 10.500V16M8 7.600v.1M12 16v-5.500M12 13a2.250 2.250 0 0 1 4.500 0v3"/></svg><span class="c-label">LinkedIn</span><span class="c-val">linkedin.com/in/berekettilahun</span><svg class="icon c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg></a>
+      <a href="https://github.com/Berakhah" rel="noopener" target="_blank"><svg class="icon c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19.500c-4.200 1.300-4.200-2.200-6-2.600M15 21.500v-3.400a3 3 0 0 0-.800-2.300c2.800-.300 5.700-1.400 5.700-6.200a4.800 4.800 0 0 0-1.300-3.300 4.500 4.500 0 0 0-.100-3.300s-1.100-.300-3.500 1.300a12 12 0 0 0-6.300 0C6.300 2.700 5.200 3 5.200 3a4.500 4.500 0 0 0-.100 3.300 4.800 4.800 0 0 0-1.300 3.300c0 4.700 2.900 5.900 5.700 6.200a3 3 0 0 0-.800 2.300v3.400"/></svg><span class="c-label">GitHub</span><span class="c-val">github.com/Berakhah</span><svg class="icon c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg></a>
+      <a href="/resume.html"><svg class="icon c-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.500h8l4.500 4.500v12.500H6z"/><path d="M14 3.500V8h4.500M9 12.500h6M9 16h6"/></svg><span class="c-label">Résumé</span><span class="c-val">View online or download PDF</span><svg class="icon c-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <table class="tiers facts rv">
       <caption class="sr-only">Availability and location</caption>
-      <tbody><tr><th scope="row">Status</th><td>Available now</td></tr><tr><th scope="row">Role</th><td>Contract or full-time</td></tr><tr><th scope="row">Focus</th><td>AI security, application security and Python</td></tr><tr><th scope="row">Location</th><td>Addis Ababa, Ethiopia, or remote</td></tr><tr><th scope="row">Time zone</th><td>UTC+3</td></tr></tbody>
+      <tbody><tr><th scope="row">Status</th><td>Available now</td></tr><tr><th scope="row">Role</th><td>Contract or full-time</td></tr><tr><th scope="row">Focus</th><td>AI and application security</td></tr><tr><th scope="row">Location</th><td>Addis Ababa, Ethiopia, or remote</td></tr><tr><th scope="row">Time zone</th><td>UTC+3</td></tr></tbody>
     </table>
     </div>
   </div>
